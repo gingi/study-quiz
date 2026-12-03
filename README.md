@@ -59,7 +59,13 @@ horizontal scrolling. A missing catalog/quiz should show recovery guidance.
 Use the repo-local `/author-quiz` skill in a new coding-agent session in this repo,
 or read `.claude/skills/author-quiz/SKILL.md` as the workflow. Select specific private
 inputs in `/home/shpaster/workspace/study-materials` only after owner permission
-for real course materials. The original demonstration note is
+for real course materials. For a PDF study guide, place the guide **and** any
+referenced labs or worksheets in that folder, then name the files to use. For
+example: “Use `energy-guide.pdf` and `leaf-disk-lab.pdf` for Biology / Cell energy;
+draft eight questions.” The skill extracts PDF text locally and cites each file
+used by short title. If a worksheet is missing or a scan is unreadable, supply a
+local copy or leave those questions out. No Classroom access or credentials are
+needed. To try the original demo instead, select only
 `/home/shpaster/workspace/study-materials/original-photosynthesis.md`.
 
 Drafts go in ignored `drafts/`, not the served tree. Review factual accuracy, answer
