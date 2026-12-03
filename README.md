@@ -87,6 +87,47 @@ only when authorized. Never copy materials into the repo. Source titles are publ
 and validation cannot catch every privacy leak. The authoring skill is instructions,
 not a sandbox; generation and review remain separate responsibilities.
 
+## Prepare Google Classroom access (account owner only)
+
+The local-file authoring workflow above works without Google. The Classroom
+fetcher is not available yet. These steps explain what consenting to it would
+allow; wait for the local tool and its review before signing in. The website and
+GitHub Pages do **not** need Google credentials.
+
+1. In a Google Cloud project you control, enable **Google Classroom API** and
+   **Google Drive API**. In **Google Auth Platform**, configure the app name,
+   support email and developer contact. For an external app, keep its audience in
+   **Testing** and add only the intended school account as a test user. School
+   policy may still block third-party apps; being a test user does not override it.
+2. In **Data Access**, review the following read-only scopes. Each name below is
+   appended to `https://www.googleapis.com/auth/`:
+
+   | Scope | Purpose and limit |
+   | --- | --- |
+   | `classroom.courses.readonly` | List courses so the owner can select one. |
+   | `classroom.courseworkmaterials.readonly` | Find guide and worksheet attachments on Classwork **material** posts. It does not cover assignments. |
+   | `drive.readonly` | Read files already shared with the signed-in account. This grant covers **all** accessible Drive files, not just course files; restricting downloads to the selected guide and its references is the local tool’s responsibility. |
+   | `classroom.coursework.me.readonly` (only if assignment lookup is approved) | Find attachments on the student's **assignments**. The grant can also read that student's grades, even though finding attachments does not require fetching grades or submissions. |
+
+3. Under **Clients**, create an OAuth client of type **Desktop app**. Keep the
+   downloaded client configuration in a private location outside the repository,
+   `site/`, and the materials folder. Do not send it to an agent, commit it, put
+   it in an Actions secret, or enter a Google password in a terminal.
+4. The **first live check is sign-in**, not a download. The owner will sign in in
+   their own browser, verify the Google account and listed scopes, and return to
+   the loopback redirect on the same machine. If Google reports an admin block,
+   stop there and use owner-selected local copies or consult the school admin.
+   Do not try another account to get around a school restriction.
+
+Only the refresh token may be persisted by the tool, under `~/.config/study-quiz/`
+with mode `0600`; access tokens stay in memory. An external app in Testing with
+these scopes normally has a seven-day refresh-token lifetime, so a later run may
+require sign-in again. To disconnect, revoke the app in the Google account’s
+third-party access settings and remove its local token. The intended download
+folder is `/home/shpaster/workspace/study-materials/<course>/<exam>/`, never the
+website or a Git checkout. Never put tokens, client JSON, or course files in a
+quiz draft or a support report.
+
 ## Publish with GitHub Pages (owner only)
 
 Review before pushing: `site/` is the entire public website, including accepted
