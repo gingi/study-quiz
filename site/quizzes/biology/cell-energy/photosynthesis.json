@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "photosynthesis",
+  "title": "Photosynthesis essentials",
+  "subject": {"id": "biology", "title": "Biology"},
+  "exam": {"id": "cell-energy", "title": "Cell energy"},
+  "questions": [
+    {"id": "energy", "type": "multiple-choice", "prompt": "Which energy change best describes photosynthesis?", "options": ["Chemical energy becomes light", "Light energy becomes stored chemical energy", "Heat becomes electrical energy", "Energy is created from nothing"], "answer": 1, "explanation": "Photosynthesis transforms light energy into chemical energy stored in organic molecules such as sugars.", "sources": ["Photosynthesis essentials"]},
+    {"id": "organelle", "type": "fill-blank", "prompt": "In plant cells, photosynthesis takes place in organelles called ____.", "answers": ["chloroplasts", "chloroplast"], "explanation": "Chloroplasts contain the structures where the stages of photosynthesis occur.", "sources": ["Photosynthesis essentials"]},
+    {"id": "pigment", "type": "fill-blank", "prompt": "The main light-absorbing green pigment described in the note is ____.", "answers": ["chlorophyll"], "explanation": "Chlorophyll absorbs light, especially red and blue wavelengths, while much green light is reflected or transmitted.", "sources": ["Photosynthesis essentials"]},
+    {"id": "oxygen", "type": "multiple-choice", "prompt": "The oxygen released in photosynthesis comes from splitting which substance?", "options": ["Glucose", "Carbon dioxide", "Water", "Chlorophyll"], "answer": 2, "explanation": "Water is split during the light-dependent reactions, releasing oxygen.", "sources": ["Photosynthesis essentials"]},
+    {"id": "membranes", "type": "multiple-choice", "prompt": "Where do the light-dependent reactions occur?", "options": ["In thylakoid membranes", "In the cell wall", "In the nucleus", "Only outside the chloroplast"], "answer": 0, "explanation": "The thylakoid membranes are the site of the light-dependent reactions.", "sources": ["Photosynthesis essentials"]},
+    {"id": "stroma", "type": "fill-blank", "prompt": "The Calvin cycle occurs in the chloroplast's fluid region, the ____.", "answers": ["stroma"], "explanation": "The stroma surrounds the thylakoids and is the location of the Calvin cycle.", "sources": ["Photosynthesis essentials"]},
+    {"id": "cycle", "type": "multiple-choice", "prompt": "Which statement about the Calvin cycle is supported by the note?", "options": ["It must occur only at night", "It releases oxygen by splitting water", "It directly captures light with no other inputs", "It uses carbon dioxide and products of the light-dependent reactions"], "answer": 3, "explanation": "The Calvin cycle uses carbon dioxide, ATP, and NADPH to build small organic molecules that can be used to form sugars; it does not directly capture light.", "sources": ["Photosynthesis essentials"]},
+    {"id": "limiting-factor", "type": "multiple-choice", "prompt": "Carbon dioxide supply is limiting photosynthesis. What happens if only light intensity is increased?", "options": ["The rate must increase without limit", "More light alone cannot keep increasing the rate", "The plant no longer needs water", "The Calvin cycle starts releasing light"], "answer": 1, "explanation": "A shortage of carbon dioxide still limits the rate even when more light is available.", "sources": ["Photosynthesis essentials"]}
+  ]
+}

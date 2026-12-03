@@ -1,0 +1,31 @@
+:root { color: #17324d; background: #edf5fb; font-family: 'Segoe UI', sans-serif; line-height: 1.6; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 1.25rem; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; padding: 1rem 0 1.5rem; }
+header a { font: bold 1.8rem Georgia, serif; text-decoration: none; }
+header p, footer { font-size: .95rem; }
+main { background: white; border-top: .5rem solid #145b92; padding: clamp(1.2rem, 5vw, 3rem); min-height: 22rem; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: .6rem 0 1.2rem; }
+h2 { font-size: 1.4rem; }
+a { color: #145b92; }
+nav { margin-bottom: 1.5rem; }
+nav a { display: inline-block; padding: .3rem; }
+ul.menu { padding: 0; list-style: none; }
+.menu li { border-bottom: 1px solid #ccdce8; }
+.menu a { display: block; padding: 1.1rem .25rem; font-size: 1.2rem; text-underline-offset: .25em; }
+fieldset { min-width: 0; margin: 2rem 0; padding: 1rem; border: 1px solid #a6bdce; }
+legend { padding: 0 .4rem; font-weight: 600; }
+.choice { display: flex; gap: .8rem; align-items: baseline; padding: .65rem .5rem; cursor: pointer; }
+input[type=radio] { flex-shrink: 0; }
+input[type=text] { display: block; width: 100%; max-width: 30rem; padding: .8rem; font: inherit; border: 1px solid #526f86; border-radius: .2rem; }
+button { padding: .8rem 1.2rem; border: 0; border-radius: .3rem; color: white; background: #145b92; font: 600 1rem 'Segoe UI', sans-serif; cursor: pointer; min-height: 44px; }
+:focus-visible { outline: 3px solid #8b3c00; outline-offset: 4px; }
+.skip { position: absolute; transform: translateY(-200%); background: white; padding: .5rem; }
+.skip:focus { transform: none; }
+.review { margin: 2rem 0; border-left: .3rem solid #526f86; padding-left: 1rem; overflow-wrap: anywhere; }
+.correct { color: #246344; }
+.incorrect { color: #92311e; }
+.source { font-size: .9rem; }
+footer { padding: 1.5rem .3rem; }
+@media (max-width: 480px) { body { padding: .7rem; } header p { margin: 0; } fieldset { padding: .6rem; } }

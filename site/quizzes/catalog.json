@@ -1,0 +1,8 @@
+[
+  {
+    "path": "quizzes/biology/cell-energy/photosynthesis.json",
+    "title": "Photosynthesis essentials",
+    "subject": {"id": "biology", "title": "Biology"},
+    "exam": {"id": "cell-energy", "title": "Cell energy"}
+  }
+]
