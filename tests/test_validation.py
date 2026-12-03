@@ -1,0 +1,65 @@
+"""Focused structural/failure checks against the real validator and CLI."""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('validate', ROOT / 'scripts/validate.py')
+validation = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(validation)
+SAMPLE = ROOT / 'site/quizzes/biology/cell-energy/photosynthesis.json'
+
+
+class ValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.quiz = json.loads(SAMPLE.read_text())
+
+    def test_published_sample_and_catalog(self):
+        result = subprocess.run([sys.executable, 'scripts/validate.py'], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('and catalog', result.stdout)
+
+    def test_rejects_bad_choice_index(self):
+        self.quiz['questions'][0]['answer'] = 99
+        self.assertTrue(validation.validate_quiz(self.quiz))
+
+    def test_rejects_duplicate_ids(self):
+        self.quiz['questions'].append(copy.deepcopy(self.quiz['questions'][0]))
+        self.assertIn('Question ids must be unique', validation.validate_quiz(self.quiz))
+
+    def test_rejects_wrong_question_shape(self):
+        self.quiz['questions'][0]['answers'] = ['wrong field']
+        self.assertTrue(validation.validate_quiz(self.quiz))
+
+    def test_rejects_path_citation(self):
+        self.quiz['questions'][0]['sources'] = ['/private/materials/note.md']
+        self.assertTrue(validation.validate_quiz(self.quiz))
+
+    def test_rejects_empty_blank_answers(self):
+        self.quiz['questions'][1]['answers'] = []
+        self.assertTrue(validation.validate_quiz(self.quiz))
+
+    def test_invalid_cli_is_nonzero_and_preserves_input(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'invalid.json'
+            for contents in ('{bad json', '{}'):
+                path.write_text(contents)
+                result = subprocess.run([sys.executable, 'scripts/validate.py', str(path)], cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 1)
+                self.assertTrue(result.stderr)
+                self.assertEqual(path.read_text(), contents)
+
+    def test_missing_file_is_nonzero(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = subprocess.run([sys.executable, 'scripts/validate.py', str(Path(folder) / 'missing.json')], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('No such file', result.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()
