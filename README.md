@@ -1,0 +1,69 @@
+# Study quiz
+
+A static practice site: choose a subject and exam, answer multiple-choice and
+fill-in-the-blank questions, then see your score, correct answers, explanations,
+and source titles. Includes an eight-question original biology demo.
+
+## Run locally
+
+Python 3 is sufficient to serve the app. From the repository:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Visit `http://127.0.0.1:8000` in a current browser. Stop with Ctrl+C. This is just a
+local static-file server, not an app backend. Do not open `index.html` directly:
+loading quiz JSON uses HTTP. **Serve only `site/`, never the repo root or materials
+folder.** The server must not be exposed publicly.
+
+No build, npm install, browser libraries, API credentials, accounts, or network
+services are needed by the site. Answers stay in memory in the tab; refreshing or
+navigating away clears the attempt. There is no timer, persistence or analytics.
+
+## Checks
+
+Validation needs Python's `jsonschema` (Draft 7 support; version 3.2 or newer).
+It is already available in the initial development environment. On another machine,
+use your usual Python environment and `python3 -m pip install -r requirements.txt`.
+
+```sh
+python3 scripts/validate.py              # published quizzes plus catalog
+python3 scripts/validate.py drafts/my-quiz.json
+python3 -m unittest discover -s tests -v
+jjs tests/scoring.test.js                # installed Java 8 Nashorn engine
+# Alternative on machines with Node.js:
+node tests/scoring.test.js
+```
+
+A validation failure returns exit code 1, prints diagnostics, and changes no files.
+Missing/unreadable files, invalid JSON, empty published collections, invalid
+questions and stale catalogs fail. Both grading types and blanks/wrong answers
+are covered in the JavaScript checks. Browser/mobile/keyboard behavior still needs
+a real browser smoke check; no browser is installed in the initial environment.
+
+Manual smoke: choose Biology → Cell energy → Photosynthesis essentials. Use Tab,
+arrow keys and Space to answer choices, fill the text fields, and Check answers.
+Verify results and Try again, browser Back, an unknown hash, and a narrow phone
+viewport. Leave all answers blank once and verify 0 out of 8. The focus should move
+to each new page heading; text and controls should remain readable without
+horizontal scrolling. A missing catalog/quiz should show recovery guidance.
+
+## Author a quiz
+
+Use the repo-local `/author-quiz` skill in a new coding-agent session in this repo,
+or read `.claude/skills/author-quiz/SKILL.md` as the workflow. Select specific private
+inputs in `/home/shpaster/workspace/study-materials` only after owner permission
+for real course materials. The original demonstration note is
+`/home/shpaster/workspace/study-materials/original-photosynthesis.md`.
+
+Drafts go in ignored `drafts/`, not the served tree. Review factual accuracy, answer
+variants and privacy before moving an approved quiz to
+`site/quizzes/<subject>/<exam>/<id>.json` and adding its metadata/path to
+`site/quizzes/catalog.json`. Revalidate, review the exact staged diff, then commit
+only when authorized. Never copy materials into the repo. Source titles are public,
+and validation cannot catch every privacy leak. The authoring skill is instructions,
+not a sandbox; generation and review remain separate responsibilities.
+
+See [the design](docs/design.md) and [the JSON Schema](schema/quiz.schema.json).
+No remote repository, hosting account or deployment has been created.
