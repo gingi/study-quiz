@@ -54,17 +54,12 @@ cannot guarantee privacy; publishing text always needs a human check. Authoring
 runs in the owner's coding-agent session, separate from the site; no API keys,
 model selection, SDK, paid API integration or source uploads are added here.
 
-## Hosting later (not authorized in this slice)
+## Publication
 
-**Recommendation: GitHub Pages**, if the owner chooses a GitHub repository: simple
-static publishing of `site/` with no application runtime. Alternatives: Cloudflare
-Pages (static folder upload or Git integration) or Netlify (static folder upload).
-All must publish only `site/`, never the repo root, materials, or drafts. No hosting
-accounts, remote repositories, domains or deployments are created here.
+Publication is an owner action: review the draft, promote it to `site/`, validate,
+commit, and push `main`. The GitHub Actions workflow packages only `site/` for
+GitHub Pages. Drafts and private inputs are not part of that artifact. Git repository
+visibility is separate from site publication; see the [owner setup steps](../README.md#publish-with-github-pages-owner-only).
 
-## Open owner questions
-
-Which real subjects/exams and materials may be used next? Are exact normalized
-text answers sufficient, or is manual self-marking needed? Which hosting account,
-public URL and publication review process should be used? These are deferred;
-no user-data collection is planned.
+The owner selects which real subjects, exams and local materials to use. Fetching
+from Google Classroom and choosing credentials are outside the authoring workflow.

@@ -70,5 +70,32 @@ only when authorized. Never copy materials into the repo. Source titles are publ
 and validation cannot catch every privacy leak. The authoring skill is instructions,
 not a sandbox; generation and review remain separate responsibilities.
 
+## Publish with GitHub Pages (owner only)
+
+Review before pushing: `site/` is the entire public website, including accepted
+answers and source titles. Keep private materials out of Git altogether. Pages
+publishes only `site/`, but a Git push transfers **all tracked history** on the
+branch to the repository. Choose repository visibility accordingly.
+
+1. On GitHub, create an **empty** repository that supports Pages. Do not initialize
+   it with a README, license or `.gitignore`; local `main` already has history.
+2. In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**.
+3. From the local repository, add the URL GitHub gave you (replace `OWNER/REPO`):
+
+   ```sh
+   git remote add origin https://github.com/OWNER/REPO.git
+   git remote -v
+   ```
+
+4. Review the draft, approved quiz/catalog changes, and everything under `site/`.
+   Run the checks above and commit the reviewed files to local `main`. Inspect
+   the commits to be shared. When ready to publish, run `git push -u origin main`.
+5. Open **Actions → Publish study quiz**. When deployment succeeds, follow the
+   `github-pages` environment link to the site. If Pages settings were unavailable
+   until the first push, enable Actions as in step 2 and re-run the failed job.
+
+For subsequent quizzes, repeat the review, validation and commit steps, then
+push `main`. The workflow runs on changes to `site/` or the Pages workflow; a
+local draft, local commit or push to another branch does not deploy the site.
+
 See [the design](docs/design.md) and [the JSON Schema](schema/quiz.schema.json).
-No remote repository, hosting account or deployment has been created.
