@@ -39,17 +39,28 @@ node tests/scoring.test.js
 A validation failure returns exit code 1, prints diagnostics, and changes no files.
 Missing/unreadable files, invalid JSON, empty published collections, invalid
 questions and stale catalogs fail. The scoring checks cover both question types,
-including exact normalized matching and self-marking.
+including exact normalized matching, locked answers and self-marking.
 
-Keyboard smoke: choose Biology → Cell energy → Photosynthesis essentials. Enter
-`plant chloroplasts` for question 2; leave the rest empty. Select **Check answers**.
-The score should be 0 out of 8, with both `chloroplasts` and `chloroplast` listed.
-Tab to **Count mine as correct** and press Space. The score should become 1 out of
-8 (1 self-marked), your typed answer should remain, and focus should move to the
-updated verdict. With a screen reader, check the question-specific button name
-and score announcement. Unanswered questions and choices cannot be self-marked.
+At the top of a quiz, choose **Grade at the end** (default) or **Check each answer**.
+In the latter mode, **Check now** locks just that response, even if it is empty,
+and shows the answer and explanation. Switch modes whenever you like: checked
+answers stay locked and other answers remain editable. **Check answers** finishes
+the attempt and grades everything not already checked. Only a nonempty, missed
+fill-in can be self-marked; the original response is kept.
 
-Select **Try again** and submit empty answers: expect 0 out of 8 (0 self-marked).
+Keyboard smoke: choose Biology → Cell energy → Photosynthesis essentials. Select
+**Check each answer** with the arrow keys. Enter `plant chloroplasts` for question
+2, then activate its **Check now** button. Focus should land on “Incorrect”; both
+`chloroplasts` and `chloroplast` and the explanation should follow. Tab to **Count
+mine as correct** and press Space. Switch to **Grade at the end**: question 2
+should still be locked. Leave the other answers empty and select **Check answers**.
+Expect 1 out of 8 (1 self-marked) with your original response still visible.
+
+Select **Try again**. In the default mode, enter the same wrong answer and submit:
+expect 0 out of 8. Self-mark on the results screen; verify the score becomes 1
+out of 8 and focus moves to the updated verdict. With a screen reader, check the
+question-specific button names and score announcement. Retry and submit empty
+answers: expect 0 out of 8 (0 self-marked).
 Also check radio controls with the arrow keys, browser Back, an unknown hash and a
 narrow phone viewport. Focus should move to each new page heading, with no
 horizontal scrolling. A missing catalog/quiz should show recovery guidance.

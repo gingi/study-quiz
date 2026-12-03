@@ -23,5 +23,17 @@ equal(QuizScore.score(quiz, answers, marked), rescored, 'Rescoring does not awar
 equal(QuizScore.score(quiz, answers).correct, 0, 'Without self-marks the original answer is still wrong');
 equal(QuizScore.score(quiz, {q2: 'co2'}, marked).selfMarked, 0, 'Automatic matches are not self-marked');
 equal(QuizScore.score(quiz, {q2: '   '}, marked).correct, 0, 'An unanswered question cannot be self-marked');
-var printResult = 'Scoring checks passed (11 contracts).';
+var attempt = QuizScore.createAttempt(quiz);
+var first = attempt.check(quiz.questions[1], 'my equivalent term');
+equal([first.response, first.correct, first.canSelfMark], ['my equivalent term', false, true], 'Checking grades just that response');
+equal(attempt.check(quiz.questions[1], 'CO2'), first, 'Rechecking cannot replace a locked answer');
+attempt.mark(quiz.questions[1]);
+attempt.check(quiz.questions[0], '0'); // previously unchecked; graded at submission
+var final = attempt.score();
+equal([final.correct, final.selfMarked, final.results[1].response], [2, 1, 'my equivalent term'], 'Final grading combines new answers and earlier self-marks');
+var fresh = QuizScore.createAttempt(quiz);
+equal(fresh.check(quiz.questions[1], 'CO2').selfMarked, false, 'A new attempt has no locks or marks');
+fresh.check(quiz.questions[0], null);
+equal(fresh.check(quiz.questions[0], '0').correct, false, 'Checking an empty answer locks it too');
+var printResult = 'Scoring checks passed (16 contracts).';
 if (typeof print === 'function') print(printResult); else console.log(printResult);

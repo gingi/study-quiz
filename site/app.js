@@ -43,6 +43,19 @@
     heading(quiz.title); breadcrumbs(entry.subject, entry.exam);
     el('p', quiz.questions.length + ' questions. One point each. Leave a question blank if you are unsure; blanks count as incorrect.', main);
     el('p', 'Text answers ignore case and extra spaces, but spelling and punctuation must match an accepted answer.', main);
+    var attempt = QuizScore.createAttempt(quiz);
+    var mode = el('fieldset', null, main);
+    el('legend', 'When should answers be graded?', mode);
+    el('p', 'You can switch modes at any time. Checking an answer locks it, even if it is blank.', mode);
+    var checkButtons = [];
+    ['Grade at the end', 'Check each answer'].forEach(function (name, i) {
+      var label = el('label', null, mode); label.className = 'choice';
+      var radio = el('input', null, label); radio.type = 'radio'; radio.name = 'grading-mode'; radio.checked = i === 0;
+      el('span', name, label);
+      radio.addEventListener('change', function () {
+        checkButtons.forEach(function (button) { button.hidden = i === 0; });
+      });
+    });
     var form = el('form', null, main);
     quiz.questions.forEach(function (q, index) {
       var field = el('fieldset', null, form);
@@ -58,21 +71,49 @@
         var label = el('label', 'Your answer', field); label.htmlFor = id;
         var input = el('input', null, field); input.type = 'text'; input.id = id; input.name = q.id; input.autocomplete = 'off';
       }
+      var check = el('button', 'Check now', field); check.type = 'button'; check.hidden = true;
+      check.setAttribute('aria-label', 'Check now: question ' + (index + 1));
+      checkButtons.push(check);
+      check.addEventListener('click', function () {
+        var result = attempt.check(q, new FormData(form).get(q.id));
+        field.querySelectorAll('input').forEach(function (answer) { answer.disabled = true; });
+        check.remove();
+        feedback(field, q, index, result, attempt).focus();
+      });
     });
     var button = el('button', 'Check answers', form); button.type = 'submit';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      var data = new FormData(form); var answers = Object.create(null);
-      quiz.questions.forEach(function (q) { answers[q.id] = data.get(q.id); });
-      showResults(quiz, entry, answers);
+      var data = new FormData(form);
+      quiz.questions.forEach(function (q) { attempt.check(q, data.get(q.id)); });
+      showResults(quiz, entry, attempt);
     });
   }
-  function showResults(quiz, entry, answers) {
-    var marks = Object.create(null);
+  function feedback(parent, q, index, result, attempt, updateScore) {
+    var verdict = el('p', result.selfMarked ? 'Correct (self-marked)' : result.correct ? 'Correct' : 'Incorrect', parent);
+    verdict.className = result.correct ? 'correct' : 'incorrect'; verdict.tabIndex = -1;
+    var response = result.response;
+    var display = q.type === 'multiple-choice' && response != null ? q.options[Number(response)] : response;
+    el('p', 'Your answer: ' + (display && display.trim() ? display : 'Not answered'), parent);
+    el('p', q.type === 'multiple-choice' ? 'Correct answer: ' + q.options[q.answer] : 'Accepted answers: ' + q.answers.join('; '), parent);
+    el('p', q.explanation, parent);
+    el('p', 'Source: ' + q.sources.join('; '), parent).className = 'source';
+    if (result.canSelfMark) {
+      var mark = el('button', 'Count mine as correct', parent); mark.type = 'button';
+      mark.setAttribute('aria-label', 'Count mine as correct for question ' + (index + 1));
+      mark.addEventListener('click', function () {
+        attempt.mark(q); verdict.textContent = 'Correct (self-marked)'; verdict.className = 'correct';
+        verdict.focus(); mark.remove();
+        if (updateScore) updateScore();
+      });
+    }
+    return verdict;
+  }
+  function showResults(quiz, entry, attempt) {
     heading('Your results'); breadcrumbs(entry.subject, entry.exam);
     var summary = el('p', null, main); summary.setAttribute('role', 'status');
     function updateScore() {
-      var score = QuizScore.score(quiz, answers, marks);
+      var score = attempt.score();
       summary.textContent = 'Your score: ' + score.correct + ' out of ' + score.total + ' (' + score.selfMarked + ' self-marked).';
       return score;
     }
@@ -81,24 +122,7 @@
     quiz.questions.forEach(function (q, i) {
       var section = el('section', null, main); section.className = 'review';
       el('h2', (i + 1) + '. ' + q.prompt, section);
-      var verdict = el('p', score.results[i].correct ? 'Correct' : 'Incorrect', section);
-      verdict.className = score.results[i].correct ? 'correct' : 'incorrect';
-      var response = answers[q.id];
-      var display = q.type === 'multiple-choice' && response != null ? q.options[Number(response)] : response;
-      el('p', 'Your answer: ' + (display && display.trim() ? display : 'Not answered'), section);
-      el('p', q.type === 'multiple-choice' ? 'Correct answer: ' + q.options[q.answer] : 'Accepted answers: ' + q.answers.join('; '), section);
-      if (score.results[i].canSelfMark) {
-        var mark = el('button', 'Count mine as correct', section);
-        mark.setAttribute('aria-label', 'Count mine as correct for question ' + (i + 1));
-        mark.addEventListener('click', function () {
-          marks[q.id] = true;
-          verdict.textContent = 'Correct (self-marked)'; verdict.className = 'correct';
-          verdict.tabIndex = -1; verdict.focus();
-          mark.remove(); updateScore();
-        });
-      }
-      el('p', q.explanation, section);
-      el('p', 'Source: ' + q.sources.join('; '), section).className = 'source';
+      feedback(section, q, i, score.results[i], attempt, updateScore);
     });
     var retry = el('button', 'Try again', main);
     retry.addEventListener('click', function () { showQuiz(quiz, entry); });

@@ -24,7 +24,10 @@ A `multiple-choice` question instead has `options` (2–6 unique strings) and `a
 `answers`, no options/index. Every question has a unique id, prompt, explanation,
 and short source titles. One point per correct answer; unanswered questions earn
 none. Text matching trims/collapses whitespace and ignores case, but not
-punctuation, spelling, or accents. After grading, learners can compare a missed
+punctuation, spelling, or accents. By default, all answers are graded at the end.
+In “Check each answer” mode the learner may grade and lock an individual answer;
+switching modes does not unlock it. Final grading includes any unchecked answers.
+After either kind of check, learners can compare a missed
 fill-in response to all accepted answers and give themselves the point. Results
 retain the original response and show how many points were self-marked. Marks
 belong to one attempt; they never change automatic matching or the quiz file.
