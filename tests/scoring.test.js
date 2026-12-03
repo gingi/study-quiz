@@ -14,5 +14,14 @@ equal(QuizScore.score(quiz, {q1: '1', q2: 'carbon'}).correct, 0, 'Wrong answers 
 equal(QuizScore.score(quiz, {}).results.map(function(r) { return r.correct; }), [false, false], 'Blanks incorrect');
 equal(QuizScore.score(quiz, {q1: '0', q2: 'co2'}).total, 2, 'Total questions');
 equal(QuizScore.score(quiz, {q2: 'carbon-dioxide'}).correct, 0, 'Punctuation not silently removed');
-printResult = 'Scoring checks passed (6 contracts).';
+var marked = {q1: true, q2: true};
+var answers = {q1: '1', q2: 'my equivalent term'};
+var rescored = QuizScore.score(quiz, answers, marked);
+equal([rescored.correct, rescored.selfMarked, rescored.results.map(function(r) { return r.correct; })],
+  [1, 1, [false, true]], 'Self-mark credits only the missed fill-in, never a choice');
+equal(QuizScore.score(quiz, answers, marked), rescored, 'Rescoring does not award duplicate credit');
+equal(QuizScore.score(quiz, answers).correct, 0, 'Without self-marks the original answer is still wrong');
+equal(QuizScore.score(quiz, {q2: 'co2'}, marked).selfMarked, 0, 'Automatic matches are not self-marked');
+equal(QuizScore.score(quiz, {q2: '   '}, marked).correct, 0, 'An unanswered question cannot be self-marked');
+var printResult = 'Scoring checks passed (11 contracts).';
 if (typeof print === 'function') print(printResult); else console.log(printResult);

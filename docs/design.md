@@ -21,10 +21,13 @@ The authoritative JSON Schema is [`schema/quiz.schema.json`](../schema/quiz.sche
 
 A `multiple-choice` question instead has `options` (2–6 unique strings) and `answer`
 (zero-based integer); it has no `answers`. A `fill-blank` has accepted full-string
-`answers` (first is the display answer), no options/index. Every question has a
-unique id, prompt, explanation, and short source titles. One point per correct
-answer; blanks are incorrect. Text matching trims/collapses whitespace and ignores
-case, but not punctuation, spelling, or accents. No fuzzy matching or partial credit.
+`answers`, no options/index. Every question has a unique id, prompt, explanation,
+and short source titles. One point per correct answer; unanswered questions earn
+none. Text matching trims/collapses whitespace and ignores case, but not
+punctuation, spelling, or accents. After grading, learners can compare a missed
+fill-in response to all accepted answers and give themselves the point. Results
+retain the original response and show how many points were self-marked. Marks
+belong to one attempt; they never change automatic matching or the quiz file.
 Schema checks shape; the validator also checks unique question ids, answer bounds,
 folder layout and catalog consistency. Human review checks accuracy and privacy.
 

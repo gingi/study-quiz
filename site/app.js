@@ -64,24 +64,44 @@
       event.preventDefault();
       var data = new FormData(form); var answers = Object.create(null);
       quiz.questions.forEach(function (q) { answers[q.id] = data.get(q.id); });
-      var score = QuizScore.score(quiz, answers);
-      heading('Your score: ' + score.correct + ' out of ' + score.total); breadcrumbs(entry.subject, entry.exam);
-      el('p', 'Use the explanations to decide what to revisit.', main);
-      quiz.questions.forEach(function (q, i) {
-        var section = el('section', null, main); section.className = 'review';
-        el('h2', (i + 1) + '. ' + q.prompt, section);
-        var verdict = el('p', score.results[i].correct ? 'Correct' : 'Incorrect', section);
-        verdict.className = score.results[i].correct ? 'correct' : 'incorrect';
-        var response = answers[q.id];
-        var display = q.type === 'multiple-choice' && response != null ? q.options[Number(response)] : response;
-        el('p', 'Your answer: ' + (display && display.trim() ? display : 'Not answered'), section);
-        el('p', 'Correct answer: ' + (q.type === 'multiple-choice' ? q.options[q.answer] : q.answers[0]), section);
-        el('p', q.explanation, section);
-        el('p', 'Source: ' + q.sources.join('; '), section).className = 'source';
-      });
-      var retry = el('button', 'Try again', main);
-      retry.addEventListener('click', function () { showQuiz(quiz, entry); });
+      showResults(quiz, entry, answers);
     });
+  }
+  function showResults(quiz, entry, answers) {
+    var marks = Object.create(null);
+    heading('Your results'); breadcrumbs(entry.subject, entry.exam);
+    var summary = el('p', null, main); summary.setAttribute('role', 'status');
+    function updateScore() {
+      var score = QuizScore.score(quiz, answers, marks);
+      summary.textContent = 'Your score: ' + score.correct + ' out of ' + score.total + ' (' + score.selfMarked + ' self-marked).';
+      return score;
+    }
+    var score = updateScore();
+    el('p', 'Compare your answers below. If a fill-in answer means the same thing as an accepted answer, you can count it as correct.', main);
+    quiz.questions.forEach(function (q, i) {
+      var section = el('section', null, main); section.className = 'review';
+      el('h2', (i + 1) + '. ' + q.prompt, section);
+      var verdict = el('p', score.results[i].correct ? 'Correct' : 'Incorrect', section);
+      verdict.className = score.results[i].correct ? 'correct' : 'incorrect';
+      var response = answers[q.id];
+      var display = q.type === 'multiple-choice' && response != null ? q.options[Number(response)] : response;
+      el('p', 'Your answer: ' + (display && display.trim() ? display : 'Not answered'), section);
+      el('p', q.type === 'multiple-choice' ? 'Correct answer: ' + q.options[q.answer] : 'Accepted answers: ' + q.answers.join('; '), section);
+      if (score.results[i].canSelfMark) {
+        var mark = el('button', 'Count mine as correct', section);
+        mark.setAttribute('aria-label', 'Count mine as correct for question ' + (i + 1));
+        mark.addEventListener('click', function () {
+          marks[q.id] = true;
+          verdict.textContent = 'Correct (self-marked)'; verdict.className = 'correct';
+          verdict.tabIndex = -1; verdict.focus();
+          mark.remove(); updateScore();
+        });
+      }
+      el('p', q.explanation, section);
+      el('p', 'Source: ' + q.sources.join('; '), section).className = 'source';
+    });
+    var retry = el('button', 'Try again', main);
+    retry.addEventListener('click', function () { showQuiz(quiz, entry); });
   }
   function route() {
     var request = ++generation;

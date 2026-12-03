@@ -38,15 +38,20 @@ node tests/scoring.test.js
 
 A validation failure returns exit code 1, prints diagnostics, and changes no files.
 Missing/unreadable files, invalid JSON, empty published collections, invalid
-questions and stale catalogs fail. Both grading types and blanks/wrong answers
-are covered in the JavaScript checks. Browser/mobile/keyboard behavior still needs
-a real browser smoke check; no browser is installed in the initial environment.
+questions and stale catalogs fail. The scoring checks cover both question types,
+including exact normalized matching and self-marking.
 
-Manual smoke: choose Biology → Cell energy → Photosynthesis essentials. Use Tab,
-arrow keys and Space to answer choices, fill the text fields, and Check answers.
-Verify results and Try again, browser Back, an unknown hash, and a narrow phone
-viewport. Leave all answers blank once and verify 0 out of 8. The focus should move
-to each new page heading; text and controls should remain readable without
+Keyboard smoke: choose Biology → Cell energy → Photosynthesis essentials. Enter
+`plant chloroplasts` for question 2; leave the rest empty. Select **Check answers**.
+The score should be 0 out of 8, with both `chloroplasts` and `chloroplast` listed.
+Tab to **Count mine as correct** and press Space. The score should become 1 out of
+8 (1 self-marked), your typed answer should remain, and focus should move to the
+updated verdict. With a screen reader, check the question-specific button name
+and score announcement. Unanswered questions and choices cannot be self-marked.
+
+Select **Try again** and submit empty answers: expect 0 out of 8 (0 self-marked).
+Also check radio controls with the arrow keys, browser Back, an unknown hash and a
+narrow phone viewport. Focus should move to each new page heading, with no
 horizontal scrolling. A missing catalog/quiz should show recovery guidance.
 
 ## Author a quiz
