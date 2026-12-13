@@ -4,5 +4,11 @@
     "title": "Photosynthesis essentials",
     "subject": {"id": "biology", "title": "Biology"},
     "exam": {"id": "cell-energy", "title": "Cell energy"}
+  },
+  {
+    "path": "quizzes/english/literature/romeo-and-juliet.json",
+    "title": "Romeo and Juliet",
+    "subject": {"id": "english", "title": "English"},
+    "exam": {"id": "literature", "title": "Literature"}
   }
 ]

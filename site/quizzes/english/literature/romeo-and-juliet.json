@@ -1,0 +1,1159 @@
+{
+  "version": 2,
+  "id": "romeo-and-juliet",
+  "title": "Romeo and Juliet",
+  "subject": {
+    "id": "english",
+    "title": "English"
+  },
+  "exam": {
+    "id": "literature",
+    "title": "Literature"
+  },
+  "offquiz": "Choose one scene. Write a claim about a choice a character makes, quote a short phrase, and explain how a word in it supports your claim.",
+  "concepts": [
+    {
+      "id": "households",
+      "name": "Who belongs to whom?",
+      "tier": 1,
+      "requires": [],
+      "example": "Benvolio draws his sword to break up a street fight. Tybalt sees the drawn blade but ignores the purpose behind it."
+    },
+    {
+      "id": "stagecraft",
+      "name": "What the audience knows",
+      "tier": 1,
+      "requires": [],
+      "example": "A prediction gives the audience a fact early. Dramatic irony arises when that knowledge changes the meaning of what an uninformed character says or does."
+    },
+    {
+      "id": "meeting",
+      "name": "Meeting an enemy",
+      "tier": 2,
+      "requires": [
+        "households",
+        "stagecraft"
+      ],
+      "example": "A sonnet normally sounds like one voice. At the feast, Juliet completes the pattern Romeo begins while finding her own answers to his argument."
+    },
+    {
+      "id": "vows",
+      "name": "From orchard to wedding",
+      "tier": 2,
+      "requires": [
+        "households"
+      ],
+      "example": "A helper can agree with a decision for a different reason. The lovers want each other; the Friar also imagines peace between their houses."
+    },
+    {
+      "id": "turning-point",
+      "name": "The fight that changes the play",
+      "tier": 2,
+      "requires": [
+        "households"
+      ],
+      "example": "After the wedding, Tybalt is Romeo’s relative by marriage. A listener who does not know about the wedding can mistake an attempt at peace for fear."
+    },
+    {
+      "id": "potion-plan",
+      "name": "A wedding becomes a funeral",
+      "tier": 3,
+      "requires": [
+        "vows",
+        "turning-point"
+      ],
+      "example": "At dawn the household expects to wake a bride. An audience that has watched her alone the night before has a second explanation for the stillness."
+    },
+    {
+      "id": "tomb",
+      "name": "News, timing, and the tomb",
+      "tier": 3,
+      "requires": [
+        "turning-point",
+        "potion-plan"
+      ],
+      "example": "Separate a witness’s observation from the conclusion he draws. Seeing Juliet carried to the vault does not tell Balthasar what she drank the night before."
+    },
+    {
+      "id": "patterns",
+      "name": "Read an image, build an argument",
+      "tier": 3,
+      "requires": [
+        "meeting",
+        "turning-point"
+      ],
+      "example": "Ask what a word or image does in this scene before assigning it a fixed meaning. Darkness can hide the lovers when daylight would expose them."
+    }
+  ],
+  "questions": [
+    {
+      "id": "first-brawl",
+      "concept": "households",
+      "level": "recognize",
+      "skill": "peacemaking",
+      "prompt": "Act 1, scene 1: why does Benvolio draw his sword?",
+      "explanation": "Benvolio tells the men to put up their swords. His action makes sense as peacemaking, even though Tybalt reads it as a challenge.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.1.58–69"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "To challenge Romeo to a duel.",
+        "To help Tybalt fight the Montagues.",
+        "To part the fighting servants."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Romeo is not at the brawl. Benvolio draws before he talks to his cousin.",
+        "Tybalt challenges Benvolio; he does not join him as an ally.",
+        ""
+      ],
+      "misconception": [
+        "romeo-at-first-brawl",
+        "benvolio-allies-with-tybalt",
+        null
+      ]
+    },
+    {
+      "id": "juliets-cousin",
+      "concept": "households",
+      "level": "recall",
+      "skill": "family-ties",
+      "prompt": "The Capulet who recognizes Romeo’s voice at the feast is Juliet’s cousin ____.",
+      "explanation": "Tybalt wants to fight the disguised guest. Lord Capulet orders him to leave Romeo alone rather than disrupt the feast.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.5.54–82; 3.2.64–70"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Tybalt"
+      ]
+    },
+    {
+      "id": "paris-proposal",
+      "concept": "households",
+      "level": "apply",
+      "skill": "family-pressure",
+      "prompt": "Act 1, scene 2: Paris wants to marry Juliet. What does her father tell him to do at this point?",
+      "explanation": "Capulet initially stresses Juliet’s youth and invites Paris to court her at the feast. That makes his later insistence on the match a change worth noticing.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.2.6–23; 3.4.12–22; 3.5.150–162"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Announce the wedding for Thursday.",
+        "Win her affection; her willingness matters to his decision.",
+        "Keep away because Paris is a Montague."
+      ],
+      "answer": 1,
+      "feedback": [
+        "A Thursday wedding is a later decision, made after Tybalt’s death.",
+        "",
+        "Paris is an eligible suitor, not the Montague Juliet falls in love with."
+      ],
+      "misconception": [
+        "late-orders-in-act-one",
+        null,
+        "paris-is-montague"
+      ]
+    },
+    {
+      "id": "first-crush",
+      "concept": "households",
+      "level": "recall",
+      "skill": "first-attachment",
+      "prompt": "Before meeting Juliet, Romeo hopes to see ____ at the Capulet feast.",
+      "explanation": "Rosaline is on the guest list. Benvolio thinks seeing other women there will put Romeo’s devotion to her in perspective.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.2.71–95"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Rosaline"
+      ]
+    },
+    {
+      "id": "nurse-memory",
+      "concept": "households",
+      "level": "connect",
+      "skill": "trusted-adults",
+      "prompt": "In 1.3 the Nurse recalls weaning Juliet. What does the audience learn from hearing the Nurse tell this story?",
+      "explanation": "The Nurse remembers even how Juliet was weaned. Her long relationship helps explain why Juliet later trusts her with private messages.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.3.15–36; 2.4.171–179"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "It shows the Nurse is Juliet’s birth mother.",
+        "It means the Nurse can legally choose Juliet’s husband.",
+        "It shows the years of intimate care behind their relationship."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Lady Capulet is Juliet’s mother. The Nurse remembers nursing and raising her.",
+        "The memory gives the Nurse personal knowledge, not the power her parents exercise.",
+        ""
+      ],
+      "misconception": [
+        "nurse-is-birth-mother",
+        "closeness-is-authority",
+        null
+      ]
+    },
+    {
+      "id": "prologue-voice",
+      "concept": "stagecraft",
+      "level": "recognize",
+      "skill": "chorus",
+      "prompt": "Who addresses the audience before the first street scene?",
+      "explanation": "The Chorus locates the action in Verona, introduces two feuding households, and tells the audience the lovers will die.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 1–14"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Prince Escalus.",
+        "Friar Laurence.",
+        "The Chorus."
+      ],
+      "answer": 2,
+      "feedback": [
+        "The Prince speaks to citizens after the brawl begins. He does not give the opening preview.",
+        "The Friar advises the lovers inside the story. The opening speaker stands outside it.",
+        ""
+      ],
+      "misconception": [
+        "prince-narrates",
+        "friar-narrates",
+        null
+      ]
+    },
+    {
+      "id": "prologue-form",
+      "concept": "stagecraft",
+      "level": "recall",
+      "skill": "sonnet-form",
+      "prompt": "Fourteen lines, three rhyming quatrains, then a final rhyming couplet: the opening Prologue is a Shakespearean ____.",
+      "explanation": "Its rhyme pattern is ABAB CDCD EFEF GG. The first twelve lines tell what the feud will cost; the final pair turns to the audience and asks them to listen.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 1–14"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "sonnet"
+      ]
+    },
+    {
+      "id": "know-ending",
+      "concept": "stagecraft",
+      "level": "apply",
+      "skill": "foreknowledge",
+      "prompt": "A classmate says the Prologue ruins the suspense by giving away the ending. What question can still hold an audience?",
+      "explanation": "Foreknowledge shifts the suspense from what happens to how it happens. Every apparent chance of escape matters because the audience knows the destination.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 5–14"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "How will these two people reach the end we already know?",
+        "Which house will win the final battle?",
+        "Will the families make peace in time to save the lovers?"
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "The Prologue announces the children’s deaths and the end of the strife, not a military victory.",
+        "The Chorus says the deaths bring the feud to an end. The audience knows peace will come too late."
+      ],
+      "misconception": [
+        null,
+        "feud-has-winner",
+        "peace-precedes-tragedy"
+      ]
+    },
+    {
+      "id": "before-feast",
+      "concept": "stagecraft",
+      "level": "connect",
+      "skill": "foreknowledge",
+      "prompt": "Just before entering the feast, Romeo fears this night will begin a chain leading to his untimely death. What does that speech do?",
+      "explanation": "Romeo feels danger before the feast that brings him and Juliet together. His fear echoes the Prologue but does not tell him how events will unfold.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.4.103–110; Prologue 5–8"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "It foreshadows a consequence without spelling out the steps.",
+        "It proves Romeo already knows Juliet’s identity.",
+        "It reports a death the audience has just seen."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "He has not yet met Juliet. His misgiving is about the night, not a girl he recognizes.",
+        "Nothing has happened to Romeo yet. His fear points forward."
+      ],
+      "misconception": [
+        null,
+        "foreboding-is-knowledge",
+        "foreshadowing-is-flashback"
+      ]
+    },
+    {
+      "id": "tier-one-boss",
+      "concept": "stagecraft",
+      "level": "connect",
+      "skill": "feud-in-action",
+      "prompt": "The Chorus describes an “ancient grudge”; the next scene begins with servants provoking each other. Why put those moments together?",
+      "explanation": "The Prologue names the long history; a gesture and a challenge show how that history becomes a fresh public fight.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 1–4; 1.1.23–24, 35–60"
+      ],
+      "boss": true,
+      "type": "multiple-choice",
+      "options": [
+        "The servants invent the feud in this scene.",
+        "The Chorus was wrong because the parents do not start this fight.",
+        "An inherited feud comes alive in the small choices of people beyond the two family heads."
+      ],
+      "answer": 2,
+      "feedback": [
+        "An ancient grievance must predate these servants’ quarrel.",
+        "A household includes more than the parents. Its servants can carry on its quarrel.",
+        ""
+      ],
+      "misconception": [
+        "first-brawl-starts-feud",
+        "feud-only-involves-parents",
+        null
+      ]
+    },
+    {
+      "id": "feast-order",
+      "concept": "meeting",
+      "level": "recognize",
+      "skill": "enemy-name",
+      "prompt": "At the feast, when do Romeo and Juliet discover which families they belong to?",
+      "explanation": "Attraction comes first. The Nurse’s answers force the lovers to reinterpret what has just happened in light of their families’ hatred.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.5.95–120, 132–143"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Before either of them speaks to the other.",
+        "After they have spoken and kissed.",
+        "At their wedding, when the Friar asks their names."
+      ],
+      "answer": 1,
+      "feedback": [
+        "Tybalt has recognized Romeo, but Juliet has not. She has the Nurse ask his name later.",
+        "",
+        "Both react to the family names before the feast scene ends."
+      ],
+      "misconception": [
+        "juliet-recognizes-mask",
+        null,
+        "identity-hidden-until-wedding"
+      ]
+    },
+    {
+      "id": "love-from-hate",
+      "concept": "meeting",
+      "level": "recall",
+      "skill": "enemy-name",
+      "prompt": "____ says, “My only love sprung from my only hate!” Who has just learned the name of the person they kissed?",
+      "explanation": "Juliet has just learned Romeo is a Montague. The opposed words refer to one person: the man she loves belongs to the family she has been taught to hate.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.5.138–143"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Juliet"
+      ]
+    },
+    {
+      "id": "shared-sonnet",
+      "concept": "meeting",
+      "level": "apply",
+      "skill": "sonnet-dialogue",
+      "prompt": "At their first meeting, Romeo starts a fourteen-line rhyme pattern and Juliet answers within it. What can we hear in the form?",
+      "explanation": "Romeo calls himself a pilgrim; Juliet replies in the language of saints and pilgrims. Their wit and the shared verse give the attraction a sound before they know each other’s names.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.5.95–108"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Two people building one sonnet together.",
+        "Two speakers delivering separate soliloquies.",
+        "Romeo making a speech while Juliet remains silent."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "They directly answer one another, even taking up the same images and rhymes.",
+        "Juliet contributes lines of her own and changes the argument about how pilgrims greet saints."
+      ],
+      "misconception": [
+        null,
+        "dialogue-is-soliloquy",
+        "juliet-is-silent"
+      ]
+    },
+    {
+      "id": "wherefore",
+      "concept": "meeting",
+      "level": "apply",
+      "skill": "enemy-name",
+      "prompt": "Juliet asks, “wherefore art thou Romeo?” Which paraphrase fits her next thoughts about names?",
+      "explanation": "Juliet imagines Romeo giving up his name, or herself giving up hers. Changing a name would not change the person she loves.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.2.33–49"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Where are you hiding in the orchard?",
+        "Why did you refuse to come to the feast?",
+        "Why do you have to be Romeo, a Montague?"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Wherefore means why. Juliet is thinking about his name, not looking for a hiding place.",
+        "They have just met at the feast. His family identity is the obstacle now.",
+        ""
+      ],
+      "misconception": [
+        "wherefore-is-where",
+        "romeo-missed-feast",
+        null
+      ]
+    },
+    {
+      "id": "two-sonnets",
+      "concept": "meeting",
+      "level": "connect",
+      "skill": "sonnet-dialogue",
+      "prompt": "What contrast appears when you compare the Prologue with the lovers’ first conversation?",
+      "explanation": "The audience hears two uses of the same form: a public account of the disaster and a private beginning full of possibility.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 1–14; 1.5.95–108"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Both sonnets are private vows the audience cannot hear.",
+        "Only the Chorus speaks in verse; the lovers refuse rhyme.",
+        "The Chorus uses a sonnet to announce their deaths; they share a sonnet without knowing that future."
+      ],
+      "answer": 2,
+      "feedback": [
+        "The Chorus addresses the audience, and the spectators hear the lovers too.",
+        "The lovers sustain a rhyme pattern across their alternating turns.",
+        ""
+      ],
+      "misconception": [
+        "audience-excluded",
+        "lovers-in-prose",
+        null
+      ]
+    },
+    {
+      "id": "friar-reason",
+      "concept": "vows",
+      "level": "recognize",
+      "skill": "friars-motive",
+      "prompt": "Why does Friar Laurence agree to help with the marriage?",
+      "explanation": "The Friar doubts Romeo’s sudden change of heart but sees a possible public good in the private marriage.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.3.65–69, 89–94"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "He thinks Romeo has loved Juliet for years.",
+        "He hopes the marriage may turn the families’ hatred into love.",
+        "The two fathers have already agreed to the match."
+      ],
+      "answer": 1,
+      "feedback": [
+        "The Friar is startled by how quickly Romeo has turned from Rosaline.",
+        "",
+        "The plan is private. The Friar hopes it may eventually reconcile the households."
+      ],
+      "misconception": [
+        "friar-thinks-love-is-old",
+        null,
+        "families-approved-wedding"
+      ]
+    },
+    {
+      "id": "go-between",
+      "concept": "vows",
+      "level": "recall",
+      "skill": "trusted-adults",
+      "prompt": "Who brings Juliet the arrangements for meeting Romeo at Friar Laurence’s cell? ____",
+      "explanation": "Romeo gives the Nurse the instructions. Juliet must wait while the Nurse complains about her aches before finally delivering the news.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.4.171–179; 2.5.46–52, 65–77"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "the Nurse",
+        "Nurse",
+        "Juliet’s nurse",
+        "Juliet's nurse"
+      ]
+    },
+    {
+      "id": "too-rash",
+      "concept": "vows",
+      "level": "apply",
+      "skill": "haste",
+      "prompt": "Juliet compares their sudden agreement in the orchard to lightning that vanishes almost immediately. What worries her?",
+      "explanation": "Juliet welcomes Romeo’s love yet questions its pace. The comparison lets tenderness and caution exist in the same speech.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.2.116–124"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "A love declared this quickly may disappear as quickly as it flashed up.",
+        "A thunderstorm will keep Romeo from the wedding.",
+        "Romeo has already told her parents about them."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "Lightning is a comparison for the speed of their promises, not a weather report.",
+        "Her concern here is the sudden contract, not a discovery by her parents."
+      ],
+      "misconception": [
+        null,
+        "figurative-is-weather",
+        "parents-know-marriage"
+      ]
+    },
+    {
+      "id": "violent-delights",
+      "concept": "vows",
+      "level": "recall",
+      "skill": "haste",
+      "prompt": "____ warns Romeo, “These violent delights have violent ends” just before the marriage. Name the speaker.",
+      "explanation": "Just before the marriage, the Friar compares fierce pleasure to fire and powder that disappear as they meet. He asks Romeo to love moderately.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.6.9–15"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Friar Laurence",
+        "Friar Lawrence",
+        "the Friar",
+        "Friar"
+      ]
+    },
+    {
+      "id": "friends-search",
+      "concept": "vows",
+      "level": "connect",
+      "skill": "hidden-knowledge",
+      "prompt": "In 2.1 Mercutio calls for Romeo by teasing him about Rosaline. Why can the audience hear more in the joke than Mercutio does?",
+      "explanation": "A gap in knowledge creates dramatic irony: the audience understands why Mercutio’s teasing misses its mark.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 1.5.95–112; 2.1.7–19"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Mercutio has planned the secret wedding himself.",
+        "We saw Romeo meet Juliet; Mercutio is working from an old idea of whom Romeo loves.",
+        "Rosaline has told Mercutio where Romeo is hiding."
+      ],
+      "answer": 1,
+      "feedback": [
+        "The audience has seen the first meeting, not a wedding plan made by Mercutio.",
+        "",
+        "Mercutio invokes Rosaline to draw Romeo out. She has not given him Romeo’s hiding place."
+      ],
+      "misconception": [
+        "mercutio-knows-secret",
+        null,
+        "rosaline-directs-search"
+      ]
+    },
+    {
+      "id": "refuse-duel",
+      "concept": "turning-point",
+      "level": "recognize",
+      "skill": "secret-kinship",
+      "prompt": "In 3.1 why does Romeo first refuse Tybalt’s challenge?",
+      "explanation": "Romeo calls the Capulet name dear to him but cannot explain why without revealing the marriage. Mercutio mistakes his restraint for submission.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.1.60–76; 5.3.231–235"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Tybalt has promised to join the Montagues.",
+        "The secret marriage gives Romeo a new family tie to Tybalt.",
+        "Mercutio has told Romeo the Prince pardons all duels."
+      ],
+      "answer": 1,
+      "feedback": [
+        "Tybalt still treats Romeo as an enemy. It is Romeo’s relationship to Juliet that has changed.",
+        "",
+        "The Prince has threatened punishment. Romeo hints at a private reason for loving Tybalt."
+      ],
+      "misconception": [
+        "tybalt-changed-houses",
+        null,
+        "duels-are-permitted"
+      ]
+    },
+    {
+      "id": "both-houses",
+      "concept": "turning-point",
+      "level": "recall",
+      "skill": "cost-of-feud",
+      "prompt": "Which wounded friend of Romeo curses both households, rather than only the Capulets? ____",
+      "explanation": "Tybalt wounds Mercutio while Romeo tries to part them. Mercutio blames the quarrel on both sides, widening the cost of the feud beyond its two families.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.1.88–108"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Mercutio"
+      ]
+    },
+    {
+      "id": "prince-sentence",
+      "concept": "turning-point",
+      "level": "apply",
+      "skill": "exile",
+      "prompt": "A student’s timeline says, “Romeo kills Tybalt; the Prince sentences Romeo to death that afternoon.” What correction fits 3.1?",
+      "explanation": "The Prince chooses exile. To the Friar it is mercy; to Romeo, separation from Juliet feels as bad as death.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.1.184–198; 3.3.10–29"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "The Prince banishes Juliet instead of Romeo.",
+        "The Prince lets Romeo stay because Tybalt struck first.",
+        "The Prince banishes Romeo from Verona; returning puts his life in danger."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Juliet does not take part in the fight. The Prince rules on Romeo’s killing of Tybalt.",
+        "Tybalt killed Mercutio, but the Prince does not excuse Romeo’s revenge.",
+        ""
+      ],
+      "misconception": [
+        "juliet-is-banished",
+        "revenge-is-pardoned",
+        null
+      ]
+    },
+    {
+      "id": "juliet-divided",
+      "concept": "turning-point",
+      "level": "connect",
+      "skill": "secret-kinship",
+      "prompt": "In 3.2 Juliet learns that Tybalt is dead and Romeo killed him. Why does her speech change direction?",
+      "explanation": "Both ties are real. When the Nurse condemns Romeo, Juliet turns to defend him and recognizes how narrowly he escaped death himself.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.2.64–78, 89–108"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "She learns that the Nurse was mistaken about who killed Tybalt.",
+        "She decides that defending Romeo would betray Tybalt, so she sides with the Nurse.",
+        "She mourns her cousin yet also feels bound to defend her husband."
+      ],
+      "answer": 2,
+      "feedback": [
+        "The facts do not change. Juliet changes how she judges Romeo once the Nurse speaks against him.",
+        "Juliet rebukes the Nurse and argues that Tybalt might have killed Romeo. She will not simply condemn her husband.",
+        ""
+      ],
+      "misconception": [
+        "nurse-retracts-news",
+        "juliet-sides-against-romeo",
+        null
+      ]
+    },
+    {
+      "id": "nurse-advice",
+      "concept": "turning-point",
+      "level": "connect",
+      "skill": "trusted-adults",
+      "prompt": "At the end of 3.5 the Nurse recommends Paris. Why does Juliet stop confiding in her?",
+      "explanation": "The Nurse once helped the lovers marry. Her change of advice leaves Juliet without the confidante who helped her reach Romeo.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.5.67–77; 3.5.213–239"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "The Nurse has just exposed the wedding to Lady Capulet.",
+        "To the Nurse, Romeo’s exile makes Paris a practical match; to Juliet, her marriage still binds her.",
+        "Juliet has decided that she loves Paris more."
+      ],
+      "answer": 1,
+      "feedback": [
+        "The Nurse gives Juliet advice in private. She does not announce the secret marriage to Lady Capulet.",
+        "",
+        "Juliet’s polite words conceal rejection of the advice. She turns to the Friar for help."
+      ],
+      "misconception": [
+        "nurse-exposes-wedding",
+        null,
+        "juliet-prefers-paris"
+      ]
+    },
+    {
+      "id": "tier-two-boss",
+      "concept": "turning-point",
+      "level": "connect",
+      "skill": "cost-of-feud",
+      "prompt": "Which sequence puts the turning point in Act 3 in cause-and-effect order?",
+      "explanation": "The audience knows why Romeo wants peace. When Mercutio intervenes and dies, Romeo abandons restraint, and the marriage becomes much harder to sustain.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.1.60–108, 116–138, 184–198"
+      ],
+      "boss": true,
+      "type": "multiple-choice",
+      "options": [
+        "Romeo refuses Tybalt → Mercutio fights and is wounded → Romeo kills Tybalt → the Prince banishes Romeo.",
+        "The Prince banishes Romeo → Tybalt kills Mercutio → Romeo challenges Tybalt.",
+        "Romeo kills Tybalt → Mercutio takes revenge on Romeo → the Prince banishes Mercutio."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "The sentence follows the killings; it does not trigger the fight.",
+        "Mercutio dies first. It is Romeo who takes revenge and receives the sentence."
+      ],
+      "misconception": [
+        null,
+        "exile-causes-duel",
+        "revenge-order-reversed"
+      ]
+    },
+    {
+      "id": "paris-in-cell",
+      "concept": "potion-plan",
+      "level": "recognize",
+      "skill": "hidden-knowledge",
+      "prompt": "In 4.1 Paris speaks to Juliet at the Friar’s cell as if their marriage were settled. What fact does he lack?",
+      "explanation": "Juliet’s evasive replies carry a second meaning for an audience that knows about her vows to Romeo. Paris hears them as the words of his future wife.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.6.35–37; 4.1.18–36; 5.3.231–235"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Juliet is already married to Romeo.",
+        "Juliet has already left Verona.",
+        "Lord Capulet opposes his marriage to Juliet."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "He is speaking to Juliet face to face. Her previous marriage, not her location, is hidden.",
+        "Her father now presses for the match. Paris assumes the household’s plans will prevail."
+      ],
+      "misconception": [
+        null,
+        "juliet-already-left",
+        "capulet-still-opposes-paris"
+      ]
+    },
+    {
+      "id": "solo-speech",
+      "concept": "potion-plan",
+      "level": "recall",
+      "skill": "soliloquy",
+      "prompt": "Alone before taking the potion in 4.3, Juliet speaks her fears aloud for the audience. This kind of speech is a ____.",
+      "explanation": "Juliet sends her mother and the Nurse away. Instead of explaining herself to another character, she lets the audience follow her mind through several frightening possibilities.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 4.3.3–35"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "soliloquy"
+      ],
+      "checks": [
+        "dialogue-is-soliloquy"
+      ]
+    },
+    {
+      "id": "calendar-moves",
+      "concept": "potion-plan",
+      "level": "apply",
+      "skill": "haste",
+      "prompt": "In 4.2 Juliet seems to accept her father’s wishes. What does Capulet do that increases the time pressure?",
+      "explanation": "The original plan allowed until Thursday. Her father’s delight at her apparent change of heart cuts the time available, so Juliet acts that night.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.4.18–22; 4.1.89–95; 4.2.18–35; 4.3.55–58"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "He postpones the ceremony to let Juliet grieve.",
+        "He moves the wedding forward to the next morning.",
+        "He asks Romeo to return from exile for the feast."
+      ],
+      "answer": 1,
+      "feedback": [
+        "He reads her apparent obedience as a reason to hurry, not to wait.",
+        "",
+        "Capulet neither invites Romeo nor learns about the secret marriage here."
+      ],
+      "misconception": [
+        "capulet-delays-wedding",
+        null,
+        "parents-know-marriage"
+      ]
+    },
+    {
+      "id": "household-dawn",
+      "concept": "potion-plan",
+      "level": "connect",
+      "skill": "hidden-knowledge",
+      "prompt": "Why follow Juliet’s frightening speech with a busy household getting ready for a wedding in 4.4?",
+      "explanation": "The scene lets two incompatible expectations sit side by side. The family expects a bride; the audience anticipates a discovery that the family will misread.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 4.3.55–58; 4.4.1–8, 21–28; 4.5.10–29"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "The servants are tricking Paris as part of the Friar’s plan.",
+        "Ordinary preparations are painful to watch because the audience knows what happened in her room.",
+        "The wedding preparations prove Juliet’s fears were imaginary."
+      ],
+      "answer": 1,
+      "feedback": [
+        "The household prepares for a real wedding. The servants have not heard the plan.",
+        "",
+        "The bustle shows what the household expects; it cannot tell the audience how the plan will end."
+      ],
+      "misconception": [
+        "servants-know-plan",
+        null,
+        "bustle-proves-safety"
+      ]
+    },
+    {
+      "id": "friar-at-funeral",
+      "concept": "potion-plan",
+      "level": "apply",
+      "skill": "apparent-death",
+      "prompt": "In 4.5 the family mourns Juliet. Why does the Friar’s advice to prepare her for burial have a double purpose?",
+      "explanation": "The Friar can direct the household toward the planned meeting place without telling the mourners why he needs Juliet there.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 4.1.105–118; 4.5.65–83"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "It sounds like funeral counsel, but burial in the family vault is also part of his plan.",
+        "He has forgotten the potion and thinks his plan failed.",
+        "He wants the Capulets to wait for Juliet to wake up at home."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "His advice is consistent with the very plan he described to Juliet.",
+        "His plan depends on her being taken to the vault, not waiting at home."
+      ],
+      "misconception": [
+        null,
+        "friar-forgets-plan",
+        "home-is-meeting-place"
+      ]
+    },
+    {
+      "id": "first-news",
+      "concept": "tomb",
+      "level": "recognize",
+      "skill": "failed-message",
+      "prompt": "Act 5 begins in Mantua. Who actually brings Romeo news of Juliet’s burial?",
+      "explanation": "Balthasar reports seeing her laid in the Capulet tomb. His report is sincere, but he does not know the difference between her appearance and her condition.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 5.1.12–23"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Friar John, carrying a successful delivery.",
+        "The Nurse, bringing a message from Juliet.",
+        "Balthasar, Romeo’s servant."
+      ],
+      "answer": 2,
+      "feedback": [
+        "John never delivers Friar Laurence’s explanation to Romeo.",
+        "The Nurse carried messages earlier. The eyewitness who reaches Mantua is Balthasar.",
+        ""
+      ],
+      "misconception": [
+        "john-delivered-letter",
+        "nurse-brings-burial-news",
+        null
+      ]
+    },
+    {
+      "id": "blocked-messenger",
+      "concept": "tomb",
+      "level": "recall",
+      "skill": "failed-message",
+      "prompt": "Friar Laurence’s letter never reaches Mantua. Which friar was supposed to deliver it? ____",
+      "explanation": "Friar John returns with the letter still in his hand. Officials sealed the house because they suspected plague, so Romeo never got the message about Juliet.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 5.2.1–16"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Friar John",
+        "John"
+      ],
+      "checks": [
+        "john-delivered-letter"
+      ]
+    },
+    {
+      "id": "quarantine",
+      "concept": "tomb",
+      "level": "apply",
+      "skill": "failed-message",
+      "prompt": "Which reading of the missing letter has support in 5.2?",
+      "explanation": "The searchers suspect exposure to plague. The accident matters because the Friar’s plan depends on Romeo getting an explanation before acting on other news.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 4.1.110–118; 5.2.5–20"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "The authorities intercept it because it mentions the marriage.",
+        "A public-health precaution interrupts a private plan.",
+        "John withholds it because he prefers Paris."
+      ],
+      "answer": 1,
+      "feedback": [
+        "Fear of infection keeps the messenger inside; no one is said to censor the letter’s contents.",
+        "",
+        "John tries to explain a practical obstacle. He does not voice opposition to the lovers."
+      ],
+      "misconception": [
+        "letter-is-censored",
+        null,
+        "john-sabotages-letter"
+      ]
+    },
+    {
+      "id": "paris-at-tomb",
+      "concept": "tomb",
+      "level": "apply",
+      "skill": "hidden-knowledge",
+      "prompt": "Why does Paris challenge Romeo in the churchyard?",
+      "explanation": "Paris comes privately to mourn Juliet. Seeing the man who killed Tybalt at the family tomb gives him a plausible but mistaken idea of Romeo’s purpose.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 5.3.12–17, 49–57"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "He thinks the banished Montague has come to dishonor the dead.",
+        "He has read the letter and is guarding the escape route.",
+        "Juliet has called from inside and asked Paris to fight."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "Paris has not learned the Friar’s secret. He interprets Romeo’s presence through the feud.",
+        "Juliet has not awakened when Paris encounters Romeo outside."
+      ],
+      "misconception": [
+        null,
+        "paris-knows-plan",
+        "juliet-awake-for-paris"
+      ]
+    },
+    {
+      "id": "last-minutes",
+      "concept": "tomb",
+      "level": "connect",
+      "skill": "apparent-death",
+      "prompt": "Why is the order of events inside the tomb a particularly sharp example of dramatic irony?",
+      "explanation": "Romeo dies believing Juliet is dead. When she wakes, she asks the Friar where Romeo is; the audience has just watched the death he must now explain.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 4.1.103–118; 5.3.119–121, 145–170"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Romeo acts on Juliet’s apparent death just before she wakes; the audience knows what he does not.",
+        "Romeo and Juliet both know the plan has succeeded.",
+        "Only Romeo knows Juliet will awaken; the audience does not."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "Romeo never receives the explanation, and the reunion the plan was meant to enable does not happen.",
+        "We heard the Friar explain the plan to Juliet. The knowledge runs the other way."
+      ],
+      "misconception": [
+        null,
+        "romeo-knows-plan",
+        "audience-knows-less"
+      ]
+    },
+    {
+      "id": "surviving-authority",
+      "concept": "tomb",
+      "level": "recall",
+      "skill": "cost-of-feud",
+      "prompt": "At the end, who rebukes both households and includes his own losses in the reckoning? The ____ of Verona.",
+      "explanation": "The Prince reproaches the parents for their hatred and himself for tolerating their disputes. Mercutio and Paris were his kinsmen.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.1.144–148; 5.3.74–76, 291–295"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Prince",
+        "Prince Escalus",
+        "Escalus",
+        "the Prince",
+        "the Prince of Verona",
+        "Prince of Verona"
+      ]
+    },
+    {
+      "id": "sun-speaker",
+      "concept": "patterns",
+      "level": "recognize",
+      "skill": "light-and-dark",
+      "prompt": "Who calls Juliet “the sun” as she appears at a window?",
+      "explanation": "Romeo imagines sunrise even though it is night. The metaphor tells us how Juliet transforms the scene for him, not what time it is.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.2.1–6"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "Juliet.",
+        "Romeo.",
+        "Mercutio."
+      ],
+      "answer": 1,
+      "feedback": [
+        "Juliet is the person compared to the sun. Romeo watches from below.",
+        "",
+        "Mercutio is no longer with Romeo. He does not witness the lovers’ orchard conversation."
+      ],
+      "misconception": [
+        "juliet-speaks-sun",
+        null,
+        "mercutio-at-window"
+      ]
+    },
+    {
+      "id": "grave-wordplay",
+      "concept": "patterns",
+      "level": "recall",
+      "skill": "pun",
+      "prompt": "After being wounded, Mercutio says his friends will find him a “grave man.” What device lets grave mean two things at once? A ____.",
+      "explanation": "Grave can suggest solemn seriousness or the place where someone is buried. The audience can hear a joke and a dying man’s warning at the same time.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 3.1.98–105"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "pun"
+      ]
+    },
+    {
+      "id": "lark-or-nightingale",
+      "concept": "patterns",
+      "level": "apply",
+      "skill": "light-and-dark",
+      "prompt": "At the start of 3.5, why does Juliet insist they heard the nightingale rather than the lark?",
+      "explanation": "The nightingale suggests night; the lark announces morning. Light, which once helped Romeo praise Juliet, now threatens to reveal him.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 2.2.1–6; 3.5.1–11, 25–36"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "If it is still night, Romeo does not yet have to leave.",
+        "She wants to wake the Capulets so they can bless the marriage.",
+        "She thinks the song is a message from the Friar."
+      ],
+      "answer": 0,
+      "feedback": [
+        "",
+        "Daylight could expose Romeo. Juliet initially tries to deny that it is coming.",
+        "They debate what time the birdsong signals, not a message the Friar sent."
+      ],
+      "misconception": [
+        null,
+        "daylight-protects-romeo",
+        "bird-carries-message"
+      ]
+    },
+    {
+      "id": "defy-stars",
+      "concept": "patterns",
+      "level": "recall",
+      "skill": "fate-and-choice",
+      "prompt": "____ says, “Is it even so? then I defy you, stars!” Who reacts this way to news from Verona?",
+      "explanation": "Romeo treats the stars as powers that govern his future. The irony is that acting on incomplete news helps bring about the ending the Chorus predicted.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), 5.1.17–33; Prologue 5–8; 5.3.119–121"
+      ],
+      "type": "fill-blank",
+      "answers": [
+        "Romeo"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "concept": "patterns",
+      "level": "connect",
+      "skill": "cost-of-feud",
+      "prompt": "What finally changes between Montague and Capulet?",
+      "explanation": "Only after the truth is public do the fathers reach across the feud. The reconciliation fulfills the Prologue’s promise at the cost it foretold.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 5–11; 5.3.291–305"
+      ],
+      "type": "multiple-choice",
+      "options": [
+        "They welcome the lovers home to a joint wedding.",
+        "They agree the Prince alone caused the tragedy.",
+        "They offer peace and promise memorials to each other’s child."
+      ],
+      "answer": 2,
+      "feedback": [
+        "The plans for statues follow the children’s deaths; the parents cannot undo their losses.",
+        "The Prince includes himself in the reckoning, but he also rebukes both households for their hate.",
+        ""
+      ],
+      "misconception": [
+        "peace-precedes-tragedy",
+        "prince-alone-to-blame",
+        null
+      ]
+    },
+    {
+      "id": "tier-three-boss",
+      "concept": "patterns",
+      "level": "connect",
+      "skill": "fate-and-choice",
+      "prompt": "Which claim about fate and choice could you defend with both the Prologue and Act 5?",
+      "explanation": "The star-crossed lovers are announced at the start; quarantine blocks the message and Romeo acts without learning the truth. A strong interpretation can hold these causes together.",
+      "sources": [
+        "Romeo and Juliet (W. J. Rolfe ed., Project Gutenberg #47960), Prologue 5–11; 5.1.17–33; 5.2.5–20; 5.3.119–121"
+      ],
+      "boss": true,
+      "type": "multiple-choice",
+      "options": [
+        "Mentioning the stars means Romeo’s response to the news has no role in the ending.",
+        "The Chorus predicts the ending, but the plot shows decisions and accidents that help bring it about.",
+        "Because the letter is delayed, the feud has nothing to do with the outcome."
+      ],
+      "answer": 1,
+      "feedback": [
+        "The prediction does not deliver a letter or take an action. Romeo’s response to partial information matters.",
+        "",
+        "The delay is one cause. The feud helped make a secret marriage and secret plan necessary."
+      ],
+      "misconception": [
+        "fate-erases-actions",
+        null,
+        "chance-erases-feud"
+      ]
+    }
+  ]
+}
