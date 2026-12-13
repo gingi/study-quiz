@@ -1,23 +1,42 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Study quiz v1",
+  "title": "Study quiz v1 or Ariadne pack v2",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "id", "title", "subject", "exam", "questions"],
   "properties": {
-    "version": {"const": 1},
+    "version": {"enum": [1, 2]},
     "id": {"$ref": "#/$defs/slug"},
     "title": {"$ref": "#/$defs/text"},
     "subject": {"$ref": "#/$defs/group"},
     "exam": {"$ref": "#/$defs/group"},
+    "offquiz": {"$ref": "#/$defs/text"},
+    "concepts": {
+      "type": "array", "minItems": 8, "maxItems": 15,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "name", "tier", "requires"],
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"}, "name": {"$ref": "#/$defs/text"},
+          "tier": {"type": "integer", "minimum": 1, "maximum": 4},
+          "requires": {"$ref": "#/$defs/slugs"}, "example": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
     "questions": {
-      "type": "array", "minItems": 1, "maxItems": 50,
+      "type": "array", "minItems": 1, "maxItems": 150,
       "items": {
         "type": "object", "additionalProperties": false,
         "required": ["id", "type", "prompt", "explanation", "sources"],
         "properties": {
           "id": {"$ref": "#/$defs/slug"},
           "type": {"enum": ["multiple-choice", "fill-blank"]},
+          "concept": {"$ref": "#/$defs/slug"},
+          "level": {"enum": ["recognize", "recall", "apply", "connect"]},
+          "skill": {"$ref": "#/$defs/slug"},
+          "boss": {"type": "boolean"},
+          "checks": {"$ref": "#/$defs/slugs"},
+          "feedback": {"type": "array", "items": {"type": "string", "maxLength": 2000}},
+          "misconception": {"type": "array", "items": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/slug"}]}},
           "prompt": {"$ref": "#/$defs/text"},
           "explanation": {"$ref": "#/$defs/text"},
           "sources": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/source"}},
@@ -33,7 +52,23 @@
       }
     }
   },
+  "if": {"properties": {"version": {"const": 1}}},
+  "then": {
+    "not": {"anyOf": [{"required": ["concepts"]}, {"required": ["offquiz"]}]},
+    "properties": {"questions": {"maxItems": 50, "items": {"propertyNames": {
+      "enum": ["id", "type", "prompt", "explanation", "sources", "options", "answer", "answers"]
+    }}}}
+  },
+  "else": {
+    "required": ["concepts"], "properties": {"questions": {"items": {
+      "required": ["concept", "level"],
+      "if": {"properties": {"type": {"const": "multiple-choice"}}},
+      "then": {"required": ["feedback"]},
+      "else": {"not": {"anyOf": [{"required": ["feedback"]}, {"required": ["misconception"]}]}}
+    }}}
+  },
   "$defs": {
+    "slugs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
     "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
     "text": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"},
     "source": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^/\\\\:\\r\\n]+$"},

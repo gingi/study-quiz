@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Ariadne · Study quiz",
+  "short_name": "Ariadne",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf5fb",
+  "theme_color": "#17324d",
+  "icons": [
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

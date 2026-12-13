@@ -18,8 +18,30 @@ loading quiz JSON uses HTTP. **Serve only `site/`, never the repo root or materi
 folder.** The server must not be exposed publicly.
 
 No build, npm install, browser libraries, API credentials, accounts, or network
-services are needed by the site. Answers stay in memory in the tab; refreshing or
-navigating away clears the attempt. There is no timer, persistence or analytics.
+services are needed by the site. In a plain (v1) quiz, answers stay in this tab;
+refreshing or navigating away clears the attempt. Neither mode has timers or analytics.
+
+### Play an Ariadne pack
+
+Choose **English → Literature → Romeo and Juliet**. The roadmap shows
+which concepts depend on which others. Start with placement (6–8 questions), then
+play five at a time. **Sure** is selected on each new question. Choose **Hunch** for
+a guess, or **Not sure yet** to flag a gap. All three earn participation XP; only
+direct, confident answers build evidence of recall or application. A probable
+prerequisite is a prompt to check it, not credit for knowing it.
+
+Choose **save here** to keep one progress record per pack in this browser’s local
+storage, or **without saving** on a shared device. No names or typed answers are
+stored. The cursor advances once per scored answer; use **Pause at roadmap** to
+see partial progress. Reviews use local calendar days. Clearing browser data also
+clears saved games. Under **Move progress to another device**, export a text code;
+open the same pack in another current browser and import it. Confirm the replacement
+and choose **save here** if you want to keep an imported game on a new device.
+Codes contain progress and are not encrypted; share them only as intended.
+
+From a deployed HTTPS site, use the phone browser’s **Add to Home Screen** action.
+The icon opens the study catalog. A connection is still needed to load the site
+and its static pack files; there is no offline service worker or AI at play time.
 
 ## Checks
 
@@ -34,6 +56,7 @@ python3 -m unittest discover -s tests -v
 jjs tests/scoring.test.js                # installed Java 8 Nashorn engine
 # Alternative on machines with Node.js:
 node tests/scoring.test.js
+node --test tests/ariadne.test.js         # game rules and save transfer (modern Node)
 ```
 
 A validation failure returns exit code 1, prints diagnostics, and changes no files.

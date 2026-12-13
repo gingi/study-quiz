@@ -25,6 +25,47 @@ def validate_quiz(quiz):
         for source in q['sources']:
             if not source.strip() or 'http' in source.lower() or '@' in source:
                 errors.append(f"{q['id']}: sources must be short titles, not links/identities")
+    if quiz['version'] == 2:
+        errors.extend(validate_pack(quiz))
+    return errors
+
+
+def validate_pack(pack):
+    errors = []
+    nodes = {c['id']: c for c in pack['concepts']}
+    if len(nodes) != len(pack['concepts']):
+        errors.append('Concept ids must be unique')
+    tiers = {c['tier'] for c in nodes.values()}
+    if tiers not in ({1, 2, 3}, {1, 2, 3, 4}):
+        errors.append('Use three or four consecutive tiers starting at 1')
+    # Remove nodes whose prerequisites are resolved. Anything left has a missing
+    # prerequisite or depends on a cycle; neither makes a playable roadmap.
+    resolved = set()
+    while True:
+        ready = {key for key, c in nodes.items() if set(c['requires']) <= resolved}
+        if ready <= resolved:
+            break
+        resolved |= ready
+    if resolved != set(nodes):
+        errors.append('Unknown or cyclic prerequisite: ' + ', '.join(sorted(set(nodes) - resolved)))
+    playable = set()
+    for q in pack['questions']:
+        if q['concept'] not in nodes:
+            errors.append(f"{q['id']}: unknown concept")
+        elif not q.get('boss'):
+            playable.add(q['concept'])
+        if q['level'] == 'recall' and q['type'] != 'fill-blank':
+            errors.append(f"{q['id']}: recall must not show options")
+        if q['type'] == 'multiple-choice':
+            options = q['options']
+            if len(q['feedback']) != len(options) or any(not f.strip() for i, f in enumerate(q['feedback']) if i != q['answer']):
+                errors.append(f"{q['id']}: provide feedback for every distractor aligned with options")
+            if 'misconception' in q:
+                tags = q['misconception']
+                if len(tags) != len(options) or any((tag is None) != (i == q['answer']) for i, tag in enumerate(tags)):
+                    errors.append(f"{q['id']}: align misconception tags with options; use null for the key")
+    if playable != set(nodes):
+        errors.append('Every concept needs a non-boss question')
     return errors
 
 

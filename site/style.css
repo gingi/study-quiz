@@ -28,4 +28,20 @@ button { padding: .8rem 1.2rem; border: 0; border-radius: .3rem; color: white; b
 .incorrect { color: #92311e; }
 .source { font-size: .9rem; }
 footer { padding: 1.5rem .3rem; }
+.eyebrow { font-size: .9rem; font-weight: 650; color: #35556c; letter-spacing: .03em; }
+.tier { border-top: 1px solid #ccdce8; margin-top: 1.4rem; }
+.tier ul { padding-left: 1.15rem; }
+.tier li { margin-bottom: .7rem; }
+.tier small { display: block; }
+.confidence { display: flex; flex-wrap: wrap; gap: .3rem; margin: 1rem 0; }
+.confidence label { display: inline-flex; gap: .45rem; align-items: center; padding: 0 .75rem; min-height: 44px; cursor: pointer; }
+.answers { display: grid; gap: .5rem; }
+.answers button { text-align: left; }
+button.secondary, button.quiet { color: #17324d; background: #e6eff5; }
+button.quiet { background: transparent; text-decoration: underline; }
+main button { margin: .25rem .25rem .25rem 0; }
+main details { margin-top: 1.3rem; }
+main summary { cursor: pointer; padding: .7rem 0; }
+textarea { display: block; width: 100%; min-height: 5rem; font: inherit; }
+.example { border-left: .25rem solid #145b92; padding-left: .8rem; }
 @media (max-width: 480px) { body { padding: .7rem; } header p { margin: 0; } fieldset { padding: .6rem; } }

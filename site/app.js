@@ -154,7 +154,11 @@
     var entry = exams.find(function (q) { return q.path === 'quizzes/' + parts.join('/') + '.json'; });
     if (!entry) return missing();
     heading('Loading quiz…');
-    fetchJSON(entry.path).then(function (quiz) { if (request === generation) showQuiz(quiz, entry); }).catch(function () {
+    fetchJSON(entry.path).then(function (quiz) {
+      if (request !== generation) return;
+      if (quiz.version === 2) showAriadne(quiz, {main, el, heading, nav: () => breadcrumbs(subject, exam)});
+      else showQuiz(quiz, entry);
+    }).catch(function () {
       if (request === generation) { heading('Quiz could not load'); breadcrumbs(subject, exam); el('p', 'Return to the exam and try again. If this continues, ask the quiz author to validate the published files.', main); }
     });
   }
